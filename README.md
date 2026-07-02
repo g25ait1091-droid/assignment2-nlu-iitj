@@ -41,21 +41,6 @@ artifacts/                   # trained checkpoint + tokenizer (reproduce inferen
 2. Open the notebook and run all cells. Dependencies install in the first cell. A GPU is
    recommended (full training < ~1 hour; it auto-detects CUDA/CPU).
 
-## Evaluating on the private test set (in-class, 5 July)
-
-You do **not** need to retrain. In the notebook, go to
-**"14 · Inference on a new / private test set"**, set
-
-```python
-PRIVATE_TEST_SA = "<released_private_test_sa>.csv"   # the released Sanskrit file
-PRIVATE_TEST_EN = None                               # or the gold English file, if provided
-```
-
-and run that single cell. It reloads `artifacts/best_model.pt` + `artifacts/spm_joint.model`,
-runs beam-search inference, and writes `submission.csv`. If a gold file is provided it also
-prints BLEU (and BERTScore where `roberta-large` is reachable). The loader auto-detects any
-`*test*sa*.csv` in `cfg.data_dir` if the filename differs.
-
 ## Reproducibility
 
 Fixed seed (42); deterministic tokenizer; single self-contained notebook. The only
